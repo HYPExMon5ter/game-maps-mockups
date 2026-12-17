@@ -1,0 +1,197 @@
+/* People: the strip on a card, the row at the bottom, and the list both unfold into. */
+
+/* ---------- who goes there ---------- */
+.strip { flex: none; background: var(--well); border-radius: 0 0 1.6rem 1.6rem; padding: 1.1rem 1.2rem 1.2rem; }
+.strip h3 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; font-weight: 600; padding: 0 0.4rem 0.9rem; }
+.strip h3 .dim { font-weight: 450; }
+.slots { display: flex; justify-content: center; }
+.slots.many { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); row-gap: 0.2rem; padding-top: 0.2rem; }
+.slot { flex: 1 1 0; min-width: 0; max-width: 8rem; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; gap: 0.2rem; padding: 0.7rem 0.1rem 0.5rem; border-radius: 1.1rem; text-align: center; }
+.slots.many .slot { max-width: none; }
+/* narrower than in a small group, so a longer name may take a second line, and only here */
+.slots.many .slot b.clip { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; }
+bdi wbr { display: none; }
+.slots.many bdi wbr { display: inline; }
+.slot:hover:not([aria-disabled]) { background: var(--raised); }
+.slot:hover:not([aria-disabled]) .tok { transform: translateY(-0.2rem); }
+.slot:active:not([aria-disabled]) .tok { transform: translateY(0.1rem); }
+.slot .tok { transition: transform 0.1s ease-out; }
+.slot b.clip { margin-top: 0.8rem; max-width: 100%; font-weight: 620; line-height: 1.2; }
+.hint { min-height: 1.8rem; max-width: 100%; font-size: 1.3rem; line-height: 1.3; color: var(--ink-2); }
+.hint.no { color: var(--danger); font-weight: 600; }
+.hint .kbd { height: 1.8rem; min-width: 1.8rem; display: inline-grid; }
+.slot.everyone { position: relative; flex-grow: 1.2; }
+.slot.everyone[aria-disabled] { color: var(--ink-2); }
+.slot.everyone[aria-disabled] .tok { opacity: 0.6; }
+.slots:not(.many) .slot.everyone b { max-width: none; }
+.slots:not(.many) .slot.everyone::before { content: ""; position: absolute; left: -0.1rem; top: 1.4rem; height: 4.2rem; border-left: 1px solid var(--line-2); }
+.slot .faces { height: 4.6rem; }
+.slot .faces .tok + .tok { margin-left: -1.6rem; }
+.strip-note { margin-top: 0.8rem; padding: 0.8rem 0.4rem 0; border-top: 1px solid var(--line); color: var(--ink-2); line-height: 1.4; }
+.strip-note .link { margin: -0.5rem; padding: 0.5rem; }
+.strip-off { margin-bottom: 0.8rem; }
+.strip.warn { background: var(--danger-wash); display: grid; gap: 1.2rem; line-height: 1.4; }
+.strip .btn:not(.solid) { background: var(--paper); }
+.strip .btn:not(.solid):hover { background: var(--raised); }
+
+/* Kelvin */
+.bars { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem 1.6rem; }
+.bars div { display: grid; grid-template-columns: 1fr auto; align-items: center; row-gap: 0.4rem; }
+.bars dt { display: flex; align-items: center; gap: 0.6rem; }
+.bars dt .ic { color: var(--ink-2); }
+.bars dd { margin: 0; }
+.bars dd:nth-of-type(1) { grid-row: 2; grid-column: 1 / -1; height: 0.5rem; border-radius: 0.25rem; background: var(--well-2); overflow: hidden; }
+.bars dd i { display: block; height: 100%; background: var(--ink); border-radius: 0.25rem; }
+.bars .n { grid-row: 1; grid-column: 2; font-weight: 620; }
+.bars .low .n, .bars .low .ic { color: var(--danger); }
+.bars .low dd i { background: var(--danger); }
+.orders { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.orders .btn { justify-content: flex-start; padding: 0.5rem 1rem; }
+.get { display: grid; gap: 0.8rem; }
+.chipset { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+b.bad { color: var(--danger); font-weight: 620; }
+
+/* ---------- the row at the bottom ---------- */
+.chips { display: flex; align-items: stretch; padding-top: 0.9rem; }
+.chip { flex: none; display: flex; align-items: center; gap: 1.2rem; padding: 0.2rem 1.3rem 0.5rem; }
+.chip + .chip { border-left: 1px solid var(--line); }
+.chip-tok { border-radius: 50%; margin: 0.2rem; touch-action: none; }
+/* fixed widths: nothing moves under the pointer when somebody's state changes */
+.chip-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.3rem; width: 14.6rem; }
+.chip.companion .chip-body { width: 17.4rem; }
+.chip-name b { flex: none; max-width: 100%; }
+.chip-name .state, .chip-name .dim { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.chip-name { display: flex; align-items: baseline; gap: 0.8rem; min-height: 2rem; padding-left: 0.3rem; white-space: nowrap; }
+.chip-name b { font-weight: 640; font-size: 1.5rem; }
+.chip-acts { display: flex; align-items: center; gap: 0.3rem; min-height: 2.8rem; min-width: 0; }
+.chip-acts .btn.small { white-space: nowrap; }
+.btn.bring { background: var(--solid); color: var(--on-solid); }
+.btn.bring:hover { background: var(--solid-2); }
+.chip.you .chip-body { width: 26.5rem; }
+.chip.you .back { flex: none; max-width: 100%; }
+.chip.you .back:only-child { width: 100%; justify-content: flex-start; }
+.chip.you .back:only-child .clip { flex: 1; min-width: 0; }
+.target { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 0.7rem; height: 2.8rem; padding: 0 0.4rem; border-radius: 0.7rem; color: var(--route-ink); font-weight: 600; }
+.target:hover { background: var(--route-wash); }
+.target .dot { width: 1rem; height: 1rem; flex: none; border-radius: 50%; background: var(--route); box-shadow: 0 0 0 0.2rem var(--paper), 0 0 0 0.35rem var(--route); margin-left: 0.2rem; }
+.target .far { margin-left: auto; white-space: nowrap; }
+.target.away:not(:last-child) .far { display: none; }
+.state { font-weight: 600; }
+.state.no { color: var(--danger); }
+.bring-all { flex: none; display: flex; align-items: center; gap: 1.1rem; padding: 0.2rem 1.4rem 0.5rem; border-left: 1px solid var(--line); font-weight: 640; line-height: 1.2; border-radius: 0 1.4rem 0 0; }
+.bring-all small { display: block; font-size: 1.3rem; font-weight: 450; white-space: nowrap; }
+.bring-all:hover:not([aria-disabled]) { background: var(--well); }
+.bring-all[aria-disabled] { color: var(--ink-2); }
+.bring-all[aria-disabled] .tok { filter: saturate(0.25); opacity: 0.6; }
+/* less room, or more people: the button you use most stays, the rest is one click away on the person */
+.tray.tight { left: calc(50% - 2.9rem); max-width: calc(100% - 9rem); }
+.tight .chip { gap: 0.9rem; padding-left: 1rem; padding-right: 0.8rem; }
+.tight .chip .chip-body { width: 8.9rem; }
+.tight .chip.companion .chip-body { width: 10.4rem; }
+.tight .chip-acts .btn.small { padding-left: 0.9rem; padding-right: 0.9rem; }
+.tight .chip:not(.you) .chip-acts .ic { display: none; }
+.tight .chip:not(.you) .chip-name .dim, .tight .chip-acts .plain { display: none; }
+.tight .chip-name .state { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.tight .chip.you { flex: 0 1 auto; min-width: 22.6rem; }
+.tight .chip.you .chip-body { width: 18.5rem; min-width: 0; }
+.tight .chip.you .target ~ .back .clip, .tight .chip.you .target:not(:last-child) .far { display: none; }
+.tight .chip.you .target:not(:last-child) { flex: 0 1 auto; }
+.tight .bring-all { padding-left: 1.1rem; padding-right: 1.1rem; gap: 0.9rem; }
+/* Widths are fixed here too. js/people.js counts with the smallest ones, and what is left over goes to the names. */
+.many .chip:not(.you) { flex: 0 1 auto; width: 18rem; min-width: 14.6rem; gap: 0.7rem; padding-left: 0.7rem; padding-right: 0.5rem; }
+.many .chip:not(.you) .chip-body { flex: 1; width: auto; min-width: 0; }
+.many .chip:not(.you) .chip-acts .btn.small { padding-left: 0.6rem; padding-right: 0.6rem; }
+.many .chip.you { width: 26rem; min-width: 22rem; }
+.many .chip.you .chip-body { flex: 1; width: auto; }
+.bring-all.counted { width: 15.6rem; }
+.brief .bring-all.counted { width: 9.6rem; flex-direction: column; justify-content: center; gap: 0.4rem; padding: 0.2rem 0 0.5rem; }
+.brief .bring-all .tok { --s: 2.9rem; }
+.brief .bring-all small { display: none; }
+
+/* the people who don't fit, as a few faces that unfold into the list */
+.fold { flex: none; display: grid; justify-items: center; align-content: center; gap: 0.4rem; width: 9.6rem; padding: 0.2rem 0 0.5rem; border-left: 1px solid var(--line); }
+#kelvins { width: 13.2rem; }
+.fold:hover, .fold.on { background: var(--well); }
+.fold .faces { height: 2.9rem; }
+.fold-text { display: flex; align-items: center; gap: 0.4rem; font-weight: 620; line-height: 1.2; white-space: nowrap; }
+.fold-text.bad { color: var(--danger); }
+/* a map made very small */
+.bare .chip.you { width: auto; min-width: 0; padding-right: 0.5rem; }
+.bare .chip.you .chip-body { display: none; }
+.bare .fold, .brief.bare .bring-all.counted { flex-shrink: 1; min-width: 7.4rem; }
+
+.tray.idle { display: flex; align-items: center; gap: 2rem; max-width: calc(100% - 12rem); padding: 1.1rem 1.4rem 0.6rem 2rem; line-height: 1.35; }
+.tray.idle .btn { flex: none; }
+.tray .toast { bottom: calc(100% + 1.6rem); }
+
+/* ---------- above the row: requests, picked people, how it went ---------- */
+.ask { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.6rem; padding: 1.3rem 1.6rem 1.2rem 1.8rem; border-bottom: 1px solid var(--line); }
+.ask .ask-text { flex: 1 1 16rem; min-width: 0; }
+.ask .btn { white-space: nowrap; }
+.ask.deep { background: var(--danger-wash); border-bottom: 0; border-radius: 1.6rem 1.6rem 0 0; margin: 0 -0.4rem; }
+.ask-sign { color: var(--danger); }
+.ask-sign .ic { width: 2.6rem; height: 2.6rem; }
+.ask.deep .ask-text { max-width: 44rem; }
+.ask.deep .ask-text b { display: block; }
+.ask.deep .btn:not(.solid) { background: var(--paper); }
+.ask-text { display: grid; grid-template-columns: minmax(0, 1fr); line-height: 1.3; }
+.ask-text b { font-size: 1.6rem; font-weight: 640; }
+.ask-always { cursor: pointer; white-space: nowrap; }
+.ask-behind { width: 0; min-width: 100%; display: flex; align-items: center; gap: 1rem; margin: -0.2rem 0 -0.4rem 0.4rem; color: var(--ink-2); }
+.ask-behind .clip { flex: 1; min-width: 0; }
+.ask.picks, .ask.answers { gap: 1rem; padding: 0.9rem 1.2rem 0.9rem 1.6rem; }
+.ask.picks .ask-text, .ask.answers .ask-text { margin-left: 0.4rem; }
+.tally { display: flex; flex-wrap: wrap; gap: 0.4rem 2rem; font-size: 1.5rem; }
+.tally > span { display: inline-flex; align-items: center; gap: 0.6rem; white-space: nowrap; }
+.tally b { font-size: inherit; font-weight: 680; }
+.tally .ic { stroke-width: 2.6; }
+.tally .bad { color: var(--danger); }
+
+/* ---------- the list ---------- */
+.people { position: relative; min-height: 0; display: flex; flex-direction: column; border-bottom: 1px solid var(--line); }
+.tray.open { min-width: min(calc(100% - 9rem), 84rem); }
+/* as wide as the row below them, so nobody in it moves sideways when they open */
+.tray > .people, .tray > .ask.picks, .tray > .ask.answers { width: 0; min-width: 100%; }
+.people-top { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; padding: 1.2rem 0.9rem 0.8rem 1.2rem; }
+.people-top .field { flex: 0 1 30rem; min-width: 14rem; }
+.people-list { flex: 0 1 auto; min-height: 0; max-height: min(48rem, calc(var(--tall) * 0.48)); padding: 0.3rem 0.9rem 1rem 1.2rem; position: relative; }
+/* at most four beside each other, and fewer when a name was typed, so that there is room for where they are */
+.people-group { --col: max(28rem, 24%); display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--col)), 1fr)); gap: 0.2rem 1.2rem; }
+.people-group.found { --col: 34rem; }
+.people-group h3 { grid-column: 1 / -1; padding: 0.9rem 0.6rem 0.2rem; font-weight: 560; color: var(--ink-2); }
+.people-group:first-child h3 { padding-top: 0.2rem; }
+.who { min-width: 0; display: flex; align-items: center; gap: 0.3rem; padding-right: 0.4rem; border-radius: 1rem; }
+.who:hover { background: var(--well); }
+.who.picked { background: var(--well); box-shadow: inset 0 0 0 0.2rem var(--ink); }
+.who-main { flex: 1; min-width: 0; }
+.who-pick { width: 100%; display: flex; align-items: center; gap: 1rem; min-height: 4.6rem; padding: 0.3rem 0.4rem 0.3rem 0.7rem; border-radius: 1rem; touch-action: pan-y; }
+.who.picked .box { background: var(--solid); color: var(--on-solid); box-shadow: none; }
+.who.cannot .box { opacity: 0.45; }
+.who-text { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); line-height: 1.25; }
+.who-text b { font-weight: 620; }
+/* where they are is left out where there is no room for a useful part of it: it wraps to a line nobody sees */
+.who-now { display: flex; flex-wrap: wrap; height: 1.25em; overflow: hidden; }
+.who-now .clip { flex: 1 1 7rem; }
+.who .btn { padding-left: 0.8rem; padding-right: 0.8rem; white-space: nowrap; }
+.who .kbd { height: 1.8rem; min-width: 1.8rem; padding: 0 0.2rem; margin-right: -0.3rem; color: var(--on-solid); background: none; border-color: color-mix(in srgb, var(--on-solid) 45%, transparent); }
+.who .kbd .ic { width: 1.3rem; height: 1.3rem; }
+.people .empty { padding: 1.6rem 0.8rem 2rem; }
+/* the last line fades out under it, so it never covers a name */
+.people-more { position: absolute; inset: auto 1.2rem 0 0; display: flex; justify-content: center; padding: 1.8rem 0 0.6rem; background: linear-gradient(transparent, var(--paper) 45%); pointer-events: none; }
+.people-more button { display: flex; align-items: center; gap: 0.6rem; height: 2.8rem; padding: 0 1.2rem; border-radius: 1.4rem; background: var(--solid); color: var(--on-solid); font-weight: 600; white-space: nowrap; pointer-events: auto; }
+.people-more button:hover { background: var(--solid-2); }
+
+/* on a card: one column, and the card gets as high as there is room */
+.card.listing, .card:has(.slots.many) { width: 38rem; }
+.card.listing .card-head { padding-bottom: 0.4rem; }
+.on-card { flex: 0 1 auto; border-bottom: 0; }
+.on-card .people-top { flex-wrap: wrap; justify-content: flex-end; gap: 0.6rem; padding: 0.4rem 1.2rem 0.5rem; }
+.on-card .people-top .field { flex: 1 1 14rem; }
+.on-card .people-list { max-height: none; padding-left: 0.9rem; }
+.on-card .people-group { grid-template-columns: minmax(0, 1fr); }
+.card .ask.picks { flex: none; padding: 1rem 1.2rem 1.2rem; border-top: 1px solid var(--line); border-bottom: 0; }
+.card .ask.picks .ask-text { flex: 1 1 14rem; }
+.card .ask.picks .btn:not(.plain) { flex: 1 0 40%; }
+
+/* how many of you are on the other layer */
+.on-layer { display: inline-flex; align-items: center; gap: 0.2rem; margin-left: 0.7rem; vertical-align: -0.25rem; color: var(--ink-2); }

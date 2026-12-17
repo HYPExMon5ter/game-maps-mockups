@@ -1,0 +1,19 @@
+/* The review bar. Deliberately plain and grey: it is not part of the design. */
+.rv, .rv-open, .rv-menu, .rv-aside { font: 13px/1.2 "Segoe UI", system-ui, sans-serif; color: #e8eaed; }
+.rv { position: relative; z-index: 100; height: 38px; display: flex; align-items: center; gap: 12px; padding: 0 10px; background: #202124; border-bottom: 1px solid #3c4043; white-space: nowrap; }
+.rv-title { color: #9aa0a6; }
+.rv-sp { flex: 1; }
+.rv-group { display: inline-flex; align-items: center; gap: 1px; }
+.rv-label { margin-right: 5px; color: #9aa0a6; }
+.rv button, .rv-menu button, .rv-open { font: inherit; color: #bdc1c6; padding: 5px 9px; border-radius: 4px; }
+.rv button:hover, .rv-menu button:hover { background: #303134; color: #fff; }
+.rv button[aria-pressed="true"], .rv button[aria-expanded="true"], .rv-menu button[aria-pressed="true"] { background: #e8eaed; color: #202124; }
+.rv :focus-visible, .rv-menu :focus-visible, .rv-open:focus-visible { outline: 2px solid #8ab4f8; outline-offset: 1px; border-radius: 4px; }
+.rv-anchor { position: relative; }
+.rv-menu { position: absolute; top: 33px; right: 0; width: 280px; display: grid; gap: 4px; padding: 10px; background: #292a2d; border: 1px solid #5f6368; border-radius: 6px; }
+.rv-menu p { margin: 6px 4px 2px; color: #9aa0a6; }
+.rv-menu > button { text-align: left; background: #35363a; }
+.rv-open { position: fixed; z-index: 100; top: 0; left: 50%; transform: translateX(-50%); padding: 3px 12px; background: #202124; border: 1px solid #5f6368; border-top: 0; border-radius: 0 0 6px 6px; opacity: 0.75; }
+.rv-open:hover { opacity: 1; }
+.rv-aside { position: fixed; z-index: 90; left: 50%; top: 38px; transform: translateX(-50%); width: max-content; max-width: min(720px, 90vw); padding: 10px 16px; background: #202124; border: 1px solid #5f6368; border-top: 0; border-radius: 0 0 6px 6px; text-align: center; }
+@media (max-width: 1400px) { .rv-title { display: none; } .rv { gap: 6px; } .rv button { padding: 5px 6px; } }

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark">
+  <title>Game Maps redesign mockups</title>
+  <link rel="icon" href="kit/logo.svg">
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #14181b; color: #eef1f2; font: 17px/1.55 "Segoe UI", system-ui, sans-serif }
+    main { max-width: 1200px; margin: auto; padding: 48px 24px }
+    header { display: flex; gap: 16px; align-items: center }
+    h1 { margin: 0; font-size: 32px; line-height: 1.2 }
+    h2 { margin: 0 0 4px; font-size: 22px }
+    p { margin: 0 0 16px; color: #bcc5ca; max-width: 72ch }
+    header + p { margin-top: 20px }
+    .designs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; margin: 32px 0 }
+    article { background: #1e2428; border: 1px solid #333c42; border-radius: 12px; overflow: hidden }
+    article img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover }
+    article div { padding: 20px }
+    a { color: #9fd4ff }
+    .open { display: inline-block; margin-right: 16px; padding: 10px 18px; border-radius: 8px; background: #eef1f2; color: #14181b; font-weight: 600; text-decoration: none }
+    .open:hover { background: #fff }
+    a:focus-visible { outline: 3px solid #9fd4ff; outline-offset: 3px }
+    footer p { font-size: 14px; color: #9ba6ac }
+  </style>
+</head>
+<body>
+<main>
+  <header><img src="kit/logo.svg" alt="" width="56" height="56"><h1>Game Maps redesign mockups</h1></header>
+  <p>Two ideas for a new look and easier controls. Click around: pins, teleporting, players, search and settings all respond. Nothing here touches a real game, and the players are made up.</p>
+  <section class="designs">
+    <article>
+      <a href="design-a/index.html#teleport"><img src="images/design-a.jpg" alt="Design A: a light map with the party in a row along the bottom"></a>
+      <div><h2>Design A</h2>
+      <p>Your party stays in a row along the bottom. Click a pin, then the face of whoever should go there. Light by day and dark at night.</p>
+      <a class="open" href="design-a/index.html#map">Open design A</a><a href="design-a/index.html#map&people=16&game=sotf">With 16 players</a></div>
+    </article>
+    <article>
+      <a href="design-b/index.html#teleport"><img src="images/design-b.jpg" alt="Design B: a dark map with the party in a list on the right"></a>
+      <div><h2>Design B</h2>
+      <p>Your party is a list on the right. Click a pin and the list turns into buttons that send people there. Always dark.</p>
+      <a class="open" href="design-b/index.html#map">Open design B</a><a href="design-b/index.html#map&people=16&game=sotf">With 16 players</a></div>
+    </article>
+  </section>
+  <p>The bar at the top of each mockup isn't part of the design. It jumps between screens, games and party sizes. Best on a computer with a mouse.</p>
+  <p>Tell me what you think in <a href="https://github.com/HYPExMon5ter/game-maps/issues/28">the GitHub issue</a>.</p>
+  <footer><p>Game Maps is an unofficial fan project. Game names, artwork, maps and screenshots belong to their respective developers and publishers.</p></footer>
+</main>
+</body>
+</html>

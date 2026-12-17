@@ -1,0 +1,39 @@
+/* Settings, beside the map and in the launcher. */
+.settings { min-width: 0; min-height: 0; display: grid; grid-template-rows: auto auto minmax(0, 1fr); animation: side 0.14s ease-out; }
+@keyframes side { from { transform: translateX(1.2rem); opacity: 0; } }
+.set-top { display: flex; align-items: center; gap: 0.8rem; padding: 1rem 1rem 0.8rem 2rem; }
+.set-top .field { flex: 1; min-width: 0; }
+.set-tabs { display: flex; gap: 0.2rem; padding: 0 1.6rem; border-bottom: 1px solid var(--line); }
+.set-tabs button { position: relative; height: 4rem; padding: 0 1.1rem; font-size: 1.5rem; font-weight: 580; color: var(--ink-2); border-radius: 0.8rem 0.8rem 0 0; }
+.set-tabs button:hover { color: var(--ink); }
+.set-tabs button[aria-selected="true"] { color: var(--ink); }
+.set-tabs button[aria-selected="true"]::after { content: ""; position: absolute; left: 1.1rem; right: 1.1rem; bottom: -1px; height: 0.3rem; border-radius: 0.3rem 0.3rem 0 0; background: var(--ink); }
+.set-list { padding: 0.4rem 1.4rem 2.4rem 2rem; scrollbar-gutter: stable; }
+.set-list section { padding: 1.4rem 0 0.8rem; }
+.set-list section + section { border-top: 1px solid var(--line); }
+.set-list h3 { font-size: 1.4rem; font-weight: 560; color: var(--ink-2); margin-bottom: 0.3rem; }
+.set { display: flex; align-items: center; gap: 1.6rem; min-height: 4.4rem; padding: 0.5rem 0; }
+label.set { cursor: pointer; }
+.set-name { display: block; font-size: 1.5rem; font-weight: 540; line-height: 1.25; }
+.set-hint { display: block; margin-top: 0.2rem; line-height: 1.35; }
+.set.set-slide { display: grid; gap: 0 1rem; padding: 0.7rem 0 0.5rem; }
+.set-slide label { font-size: 1.5rem; font-weight: 540; }
+.set-screen { display: grid; justify-items: start; gap: 0.6rem; }
+.set-screen .screen { width: 100%; }
+.trust .set { min-height: 4.8rem; gap: 1.2rem; }
+.trust .field { margin: 0.6rem 0; }
+.trust > .btn { margin: 0.4rem 0 0.8rem; }
+.keycap { min-width: 4.4rem; height: 3.2rem; padding: 0 1.1rem; text-align: center; border-radius: 0.8rem; font-weight: 620; background: var(--raised); border: 1px solid var(--line-2); border-bottom-width: 3px; line-height: 1; }
+.keycap:hover { background: var(--well); }
+.keycap.on { background: var(--solid); color: var(--on-solid); border-color: var(--solid); }
+.people-keys { flex-wrap: wrap; row-gap: 0.8rem; }
+.people-keys > .grow { flex-basis: 18rem; }
+.people-keys .row { flex-wrap: wrap; gap: 0.8rem 1.1rem; }
+.pk { display: grid; justify-items: center; gap: 0.5rem; }
+.select { position: relative; display: inline-block; }
+.select select { -webkit-appearance: none; appearance: none; height: 3.4rem; padding: 0 3.4rem 0 1.3rem; border: 0; border-radius: 0.9rem; background: var(--well); font-weight: 600; cursor: pointer; }
+.select select option { background: var(--paper); color: var(--ink); }
+.select .ic { position: absolute; right: 1.1rem; top: 0.9rem; pointer-events: none; }
+.res-settings .set { min-height: 3.6rem; gap: 1rem; flex-wrap: wrap; }
+.res-settings .set > .grow { flex-basis: 11rem; }
+.res-settings .set-name, .res-settings .set-slide label { font-size: 1.4rem; }
